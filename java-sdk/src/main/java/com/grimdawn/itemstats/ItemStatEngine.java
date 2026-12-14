@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -380,7 +381,7 @@ public final class ItemStatEngine {
 
     /** The numeric fields of a record without those equal to 0 (text fields are kept). */
     private static Map<String, Double> dropZeros(Map<String, Double> m, Map<String, String> text) {
-        Map<String, Double> out = new HashMap<String, Double>();
+        Map<String, Double> out = new LinkedHashMap<String, Double>();
         for (Map.Entry<String, Double> kv : m.entrySet()) {
             Double v = kv.getValue();
             if ((v != null && v.doubleValue() != 0.0) || (text != null && text.containsKey(kv.getKey()))) {
@@ -456,14 +457,14 @@ public final class ItemStatEngine {
      * @param seed    the ITEM's seed (there is no separate pet seed)
      */
     public static Result computePetBonus(List<PetBonusSource> sources, long seed) {
-        Map<String, Double> merged = new HashMap<String, Double>();
+        Map<String, Double> merged = new LinkedHashMap<String, Double>();
         List<ProcLine> procLines = new ArrayList<ProcLine>();
         List<ConversionLine> conversionLines = new ArrayList<ConversionLine>();
         List<String> unmodeled = new ArrayList<String>();
 
         for (PetBonusSource source : sources) {
-            Map<String, Double> values = new HashMap<String, Double>();
-            Map<String, String> text = new HashMap<String, String>();
+            Map<String, Double> values = new LinkedHashMap<String, Double>();
+            Map<String, String> text = new LinkedHashMap<String, String>();
             normalizePetFields(source.values, source.text, values, text);
 
             Result one = computeCore(values, text, seed, null, null, null, null, null, null,
@@ -532,9 +533,9 @@ public final class ItemStatEngine {
         final boolean hasPrefix = pValues != null;
         final boolean hasSuffix = sValues != null;
         final boolean hasModifier = mValues != null;
-        if (pValues == null) { pValues = new HashMap<String, Double>(); pText = new HashMap<String, String>(); }
-        if (sValues == null) { sValues = new HashMap<String, Double>(); sText = new HashMap<String, String>(); }
-        if (mValues == null) { mValues = new HashMap<String, Double>(); mText = new HashMap<String, String>(); }
+        if (pValues == null) { pValues = new LinkedHashMap<String, Double>(); pText = new LinkedHashMap<String, String>(); }
+        if (sValues == null) { sValues = new LinkedHashMap<String, Double>(); sText = new LinkedHashMap<String, String>(); }
+        if (mValues == null) { mValues = new LinkedHashMap<String, Double>(); mText = new LinkedHashMap<String, String>(); }
         // A field written as 0 is the same as a field left out. Raw DBR files carry explicit zeros
         // ("offensiveColdChance,0,") that the game ignores; kept, a Chance of 0 turned an affix's
         // flat damage into a "0% chance" line and dropped it from the item's own damage.
@@ -552,7 +553,7 @@ public final class ItemStatEngine {
                 : get(values, "attributeScalePercent") + affixScaleAdd;
 
         final MinstdRandom rng = new MinstdRandom(seed);
-        final Map<String, Double> result = new HashMap<String, Double>();
+        final Map<String, Double> result = new LinkedHashMap<String, Double>();
         final List<ProcLine> procLines = new ArrayList<ProcLine>();
         final List<ConversionLine> conversionLines = new ArrayList<ConversionLine>();
         // Chance fields whose sources went onto their own "N% Chance of ..." lines: not echoed.
@@ -573,7 +574,7 @@ public final class ItemStatEngine {
             if (isRelic && values.containsKey(f)) baseHasSkill = true;
         }
         final boolean[] skillEarlyDone = { !(pfxHasSkill || sfxHasSkill || baseHasSkill) };
-        final Map<String, Double> skillEarly = new HashMap<String, Double>();
+        final Map<String, Double> skillEarly = new LinkedHashMap<String, Double>();
 
         // Local draw-early routine (Java 8 has no nested functions; inlined via a helper class).
         SkillEarlyDrawer earlyDrawer = new SkillEarlyDrawer(skillEarlyDone, skillEarly, pfxHasSkill,
@@ -775,7 +776,7 @@ public final class ItemStatEngine {
                     String[] firstKeys = new String[CONV.length];
                     for (int f = 0; f < CONV.length; f++) {
                         accs.add(new LinkedHashMap<String, Double>());
-                        pairOfs.add(new HashMap<String, String[]>());
+                        pairOfs.add(new LinkedHashMap<String, String[]>());
                     }
                     for (int i = 0; i < 4; i++) {
                         if (!active[i]) continue;
@@ -983,7 +984,7 @@ public final class ItemStatEngine {
         }
 
         List<String> unmodeled = new ArrayList<String>();
-        Set<String> allFields = new HashSet<String>(values.keySet());
+        Set<String> allFields = new LinkedHashSet<String>(values.keySet());
         allFields.addAll(pValues.keySet());
         allFields.addAll(sValues.keySet());
         allFields.addAll(mValues.keySet());

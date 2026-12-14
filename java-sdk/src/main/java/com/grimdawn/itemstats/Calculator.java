@@ -2,6 +2,7 @@ package com.grimdawn.itemstats;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -112,7 +113,7 @@ public final class Calculator {
                 m == null ? null : m.values, m == null ? null : m.text);
 
         Map<String, List<ItemStatEngine.ConversionLine>> conversions =
-                new HashMap<String, List<ItemStatEngine.ConversionLine>>();
+                new LinkedHashMap<String, List<ItemStatEngine.ConversionLine>>();
         for (ItemStatEngine.ConversionLine c : r.conversionLines) {
             if (!conversions.containsKey(c.field)) conversions.put(c.field, new ArrayList<ItemStatEngine.ConversionLine>());
             conversions.get(c.field).add(c);
@@ -227,8 +228,8 @@ public final class Calculator {
     }
 
     private static final class Parsed {
-        final Map<String, Double> values = new HashMap<String, Double>();
-        final Map<String, String> text = new HashMap<String, String>();
+        final Map<String, Double> values = new LinkedHashMap<String, Double>();
+        final Map<String, String> text = new LinkedHashMap<String, String>();
     }
 
     private static Parsed parse(Map<String, String> dict) {
